@@ -36,5 +36,6 @@ This is the flow of how charm is deployed (image source: OSM-ETSI)
 * How to enable SSH to NS-hosts from outside network?
   - This is solved now when using SSH from backflip3, it is now configured to use SSH Jump server automatically. 
 
-
+#Bhuvan:
+The problem with charms not being installed properly was not in the hardware or configuration, but rather in the code of the charm itself which was taken from the open source hackfest wiki of OSM. The function `action_verify_ssh_credentials()` in the reactive file `sshproxy.py` had a semantic error. It should be `if not verified:` instead of `if not validated:`. Other than this, there were no complication with simplecharm.
 
