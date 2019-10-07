@@ -3,13 +3,21 @@
 ```
 
 # static networking configuration
-network-interfaces: |
-  iface eth0 inet static
-  address 192.168.1.10
-  network 192.168.1.0
-  netmask 255.255.255.0
-  broadcast 192.168.1.255
-  gateway 192.168.1.254
+
+network:
+  version: 1
+  config:
+    # Physical interfaces.
+    - type: physical
+      name: eth0
+      mac_address: "c0:d6:9f:2c:e8:80"
+    # VLAN interface.
+    - type: vlan
+      name: eth0.101
+      vlan_link: eth0
+      vlan_id: 101
+      mtu: 1500
+
 bootcmd:
   - ifdown eth0
   - ifup eth0
