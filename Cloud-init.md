@@ -25,3 +25,7 @@ bootcmd:
 datasource:
   apply_network_config: True
 ```
+
+* Somehow the config doesnt seems  to be working on `avi-ci-t2`
+* Might try with a simpler user, like creating users!
+* How do we bake cloud-init config into the image? So that we dont have to add it at the time of spawning new machine?
