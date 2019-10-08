@@ -36,7 +36,7 @@ cloud-init clean
 cloud-init init
 ```
 
-#Bhuvan
+# Bhuvan
 Latest working cloud-init file which should work for almost all scenarios:
 ```
 #cloud-config
