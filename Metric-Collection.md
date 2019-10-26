@@ -79,5 +79,18 @@ openstack endpoint create --region RegionOne metric public http://131.234.29.231
 openstack endpoint create --region RegionOne metric internal http://131.234.29.231:8041
 openstack endpoint create --region RegionOne metric admin http://131.234.29.231:8041
 
+# Verification
+openstack role assignment list --names
+openstack service list
+```
+
+## Gnocchi commands
 
 ```
+gnocchi metric list
+gnocchi resource list -t instance -c id -c user_id -c flavor_id
+gnocchi measures show --resource-id dcaf2c23-1da7-4ca0-853c-541574323aed cpu
+gnocchi measures show --resource-id 06e76595-4155-4bbc-a7ec-8ea99117f019 --start 2017-07-14T20:35 disk.usage
+```
+
+* https://ask.openstack.org/en/question/110863/gnocchi-keystone-unable-to-validate-token/
