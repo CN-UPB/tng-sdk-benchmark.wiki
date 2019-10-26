@@ -61,3 +61,23 @@ systemctl restart apache2.service
 systemctl status apache2.service
 netstat -nltp | egrep apache2
 ```
+
+## openstack commands
+
+```
+. openstack-environment.vars.sh 
+
+openstack user create --domain default --password-prompt ceilometer
+openstack role add --project service --user ceilometer admin
+openstack service create --name ceilometer --description "Telemetry" metering
+
+openstack user create --domain default --password-prompt gnocchi
+openstack service create --name gnocchi --description "Metric Service" metric
+openstack role add --project service --user gnocchi admin
+
+openstack endpoint create --region RegionOne metric public http://131.234.29.231:8041
+openstack endpoint create --region RegionOne metric internal http://131.234.29.231:8041
+openstack endpoint create --region RegionOne metric admin http://131.234.29.231:8041
+
+
+```
