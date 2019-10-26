@@ -30,6 +30,8 @@ Keystone is Identity management and authentication service for openstack
 
 ### set openstack client
 
+https://docs.oracle.com/cd/E78305_01/E78304/html/openstack-envars.html
+
 ```
 export OS_PROJECT_DOMAIN_ID=default
 export OS_USER_DOMAIN_ID=default
