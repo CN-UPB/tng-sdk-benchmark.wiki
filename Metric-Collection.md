@@ -93,4 +93,8 @@ gnocchi measures show --resource-id dcaf2c23-1da7-4ca0-853c-541574323aed cpu
 gnocchi measures show --resource-id 06e76595-4155-4bbc-a7ec-8ea99117f019 --start 2017-07-14T20:35 disk.usage
 ```
 
+SWIFT-hash `backflip`
+
+openstack user passwords for ceilometer and gnocchi `backflip`
+
 * https://ask.openstack.org/en/question/110863/gnocchi-keystone-unable-to-validate-token/
