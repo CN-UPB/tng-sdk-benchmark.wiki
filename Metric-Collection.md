@@ -4,13 +4,13 @@
 docker exec -ti $(docker ps | grep osm_mon.1. | awk '{print $1}') bash
 ```
 
-`osm_mon` container and dies and respawns quickly! Is it normal?
+`osm_mon` container dies and then respawns quickly! Is it normal?
 
 ```
 watch --difference --beep 'docker ps | grep osm_mon.1.'
 ```
 
-Is ceilometer compatible with out  installation?
+Is ceilometer compatible with our installation?
 
 https://docs.openstack.org/ceilometer/queens/contributor/.html
 
@@ -160,7 +160,7 @@ enable_service horizon
 enable_plugin cloudkitty https://git.openstack.org/openstack/cloudkitty.git master
 enable_service ck-api ck-proc
 
-# Enable the Ceilometer devstack plugin
+# Enable the Ceilometer  plugin
 enable_plugin aodh https://git.openstack.org/openstack/aodh
 
 ```
