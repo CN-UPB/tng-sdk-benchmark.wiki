@@ -185,3 +185,60 @@ This happen because of several runs of ./stack.sh and didn't clean the environme
 * https://docs.openstack.org/mitaka/install-guide-ubuntu/environment-nosql-database.html#environment-nosql-database
 * https://docs.openstack.org/mitaka/install-guide-ubuntu/-install.html
 * https://bugs.launchpad.net//+bug/1753109
+
+
+# Approach 2, native prometheus
+
+```
+docker service update --force osm_prometheus
+docker service logs osm_prometheus
+
+```
+lobal:
+  scrape_interval:     15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
+  evaluation_interval: 15s # Evaluate rules every 15 seconds. The default is every 1 minute.
+  # scrape_timeout is set to the global default (10s).
+
+# Alertmanager configuration
+alerting:
+  alertmanagers:
+  - static_configs:
+    - targets:
+      # - alertmanager:9093
+
+# Load rules once and periodically evaluate them according to the global 'evaluation_interval'.
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+# A scrape configuration containing exactly one endpoint to scrape:
+# Here it's Prometheus itself.
+scrape_configs:
+  # The job name is added as a label `job=<job_name>` to any timeseries scraped from this config.
+  - job_name: 'prometheus'
+
+    # metrics_path defaults to '/metrics'
+    # scheme defaults to 'http'.
+
+    static_configs:
+    - targets: ['mon:8000']
+
+    #Scrape OpenStack instances
+  - job_name: 'openstack'
+    openstack_sd_configs:
+      - identity_endpoint: http://131.234.29.220/identity
+        username: admin
+        project_name: admin
+        password: backflip
+        role: instance
+        region: RegionOne
+        domain_name: Default
+    relabel_configs:
+      # Keep only active instances
+      - source_labels: [__meta_openstack_instance_status]
+        action: keep
+        regex: ACTIVE
+  
+```
+
+```
