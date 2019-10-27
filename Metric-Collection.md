@@ -97,4 +97,31 @@ SWIFT-hash `backflip`
 
 openstack user passwords for ceilometer and gnocchi `backflip`
 
+Test if openstack is running
+
+```
+sudo systemctl status "devstack@*"
+sudo systemctl restart "devstack@n-*"
+
+```
+
+# Devstack
+
+* Your devstack will have installed keystone, glance, nova, placement, cinder, neutron, and horizon. Floating IPs will be available, guests have access to the external world.
+* 
+
+```
+openstack --version
+openstack versions show
+
+apt-get install mongodb-server mongodb-clients python-pymongo
+sudo journalctl --unit devstack@*
+
+```
+
+### Useful Links
+
 * https://ask.openstack.org/en/question/110863/gnocchi-keystone-unable-to-validate-token/
+* https://docs.openstack.org/mitaka/install-guide-ubuntu/environment-nosql-database.html#environment-nosql-database
+* https://docs.openstack.org/mitaka/install-guide-ubuntu/ceilometer-install.html
+* 
