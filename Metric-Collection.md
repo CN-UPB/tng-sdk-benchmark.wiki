@@ -1,5 +1,9 @@
 # -@avi
 
+official documentation
+
+https://docs.openstack.org/ceilometer/train/contributor/devstack.html
+
 ```
 docker exec -ti $(docker ps | grep osm_mon.1. | awk '{print $1}') bash
 ```
@@ -168,6 +172,12 @@ enable_plugin aodh https://git.openstack.org/openstack/aodh
 > placement-api did not start
 
 This happen because of several runs of ./stack.sh and didn't clean the environment after using it. To overcome this problem we need to clean /etc/apache2/site-enable and /etc/apache2/site-available folders and run ./unstack.sh. After that we can run ./stack.sh
+
+### Similar issues on stackoverflow
+
+1. https://stackoverflow.com/questions/56353943/how-to-use-gnocchi-api-on-openstack-rocky
+2. 
+
 
 ### Useful Links
 
