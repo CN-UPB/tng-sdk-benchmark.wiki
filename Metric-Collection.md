@@ -165,6 +165,10 @@ enable_plugin aodh https://git.openstack.org/openstack/aodh
 
 ```
 
+> placement-api did not start
+
+This happen because of several runs of ./stack.sh and didn't clean the environment after using it. To overcome this problem we need to clean /etc/apache2/site-enable and /etc/apache2/site-available folders and run ./unstack.sh. After that we can run ./stack.sh
+
 ### Useful Links
 
 * https://ask.openstack.org/en/question/110863/gnocchi-keystone-unable-to-validate-token/
