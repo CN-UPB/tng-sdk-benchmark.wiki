@@ -119,9 +119,19 @@ sudo journalctl --unit devstack@*
 
 ```
 
+> [ERROR] /opt/stack/devstack/lib/glance:335 g-api did not start
+
+```
+./unstack.sh
+./clean.sh
+# kill all processes from user 'stack'
+killall -u stack
+./stack.sh
+```
+
 ### Useful Links
 
 * https://ask.openstack.org/en/question/110863/gnocchi-keystone-unable-to-validate-token/
 * https://docs.openstack.org/mitaka/install-guide-ubuntu/environment-nosql-database.html#environment-nosql-database
 * https://docs.openstack.org/mitaka/install-guide-ubuntu/ceilometer-install.html
-* 
+* https://bugs.launchpad.net/ceilometer/+bug/1753109
