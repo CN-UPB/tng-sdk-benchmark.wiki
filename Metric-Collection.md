@@ -2,7 +2,7 @@
 
 official documentation
 
-https://docs.openstack.org/ceilometer/train/contributor/devstack.html
+https://docs.openstack.org//train/contributor/.html
 
 ```
 docker exec -ti $(docker ps | grep osm_mon.1. | awk '{print $1}') bash
@@ -14,15 +14,15 @@ docker exec -ti $(docker ps | grep osm_mon.1. | awk '{print $1}') bash
 watch --difference --beep 'docker ps | grep osm_mon.1.'
 ```
 
-Is ceilometer compatible with our installation?
+Is  compatible with our installation?
 
-https://docs.openstack.org/ceilometer/queens/contributor/.html
+https://docs.openstack.org//queens/contributor/.html
 
-The ceilometer services are not enabled by default, so they must be enabled in `local.conf`
+The  services are not enabled by default, so they must be enabled in `local.conf`
 
 https://docs.openstack.org/aodh/pike/install/install-ubuntu.html
 
-Telemetry Alarming service, code-named **adoh**
+ Alarming service, code-named **adoh**
 
 **panco**
 
@@ -54,8 +54,8 @@ openstack token issue
 ## Install cilometer
 
 ```
-apt-get install ceilometer-agent-compute
-apt-get install ceilometer-agent-ipmi
+apt-get install -agent-compute
+apt-get install -agent-ipmi
 ```
 
 ## Restart keystone
@@ -71,13 +71,13 @@ netstat -nltp | egrep apache2
 ```
 . openstack-environment.vars.sh 
 
-openstack user create --domain default --password-prompt ceilometer
-openstack role add --project service --user ceilometer admin
-openstack service create --name ceilometer --description "Telemetry" metering
+openstack user create --domain default --password-prompt 
+openstack role add --project service --user  admin
+openstack service create --name  --description "" metering
 
-openstack user create --domain default --password-prompt gnocchi
-openstack service create --name gnocchi --description "Metric Service" metric
-openstack role add --project service --user gnocchi admin
+openstack user create --domain default --password-prompt 
+openstack service create --name  --description "Metric Service" metric
+openstack role add --project service --user  admin
 
 openstack endpoint create --region RegionOne metric public http://131.234.29.231:8041
 openstack endpoint create --region RegionOne metric internal http://131.234.29.231:8041
@@ -88,24 +88,24 @@ openstack role assignment list --names
 openstack service list
 ```
 
-## Gnocchi commands
+##  commands
 
 ```
-gnocchi metric list
-gnocchi resource list -t instance -c id -c user_id -c flavor_id
-gnocchi measures show --resource-id dcaf2c23-1da7-4ca0-853c-541574323aed cpu
-gnocchi measures show --resource-id 06e76595-4155-4bbc-a7ec-8ea99117f019 --start 2017-07-14T20:35 disk.usage
+ metric list
+ resource list -t instance -c id -c user_id -c flavor_id
+ measures show --resource-id dcaf2c23-1da7-4ca0-853c-541574323aed cpu
+ measures show --resource-id 06e76595-4155-4bbc-a7ec-8ea99117f019 --start 2017-07-14T20:35 disk.usage
 ```
 
 SWIFT-hash `backflip`
 
-openstack user passwords for ceilometer and gnocchi `backflip`
+openstack user passwords for  and  `backflip`
 
 Test if openstack is running
 
 ```
-sudo systemctl status "@*"
-sudo systemctl restart "@n-*"
+sudo systemctl status "devstack@*"
+sudo systemctl restart "devstack@n-*"
 
 ```
 
@@ -144,18 +144,18 @@ DATABASE_PASSWORD=$ADMIN_PASSWORD
 RABBIT_PASSWORD=$ADMIN_PASSWORD
 SERVICE_PASSWORD=$ADMIN_PASSWORD
 HOST_IP=131.234.29.231
-CEILOMETER_BACKEND=gnocchi
-CLOUDKITTY_COLLECTOR=gnocchi
+CEILOMETER_BACKEND=
+CLOUDKITTY_COLLECTOR=
 
 enable_service c-bak
 enable_service swift
 
-# gnocchi
-enable_plugin gnocchi https://github.com/openstack/gnocchi master
-enable_service gnocchi-api,gnocchi-metricd
+# 
+enable_plugin  https://github.com/openstack/ master
+enable_service -api,-metricd
 
-# ceilometer
-enable_plugin ceilometer https://git.openstack.org/openstack/ceilometer.git master
+# 
+enable_plugin  https://git.openstack.org/openstack/.git master
 
 # horizon
 enable_service horizon
@@ -164,7 +164,7 @@ enable_service horizon
 enable_plugin cloudkitty https://git.openstack.org/openstack/cloudkitty.git master
 enable_service ck-api ck-proc
 
-# Enable the Ceilometer  plugin
+# Enable the   plugin
 enable_plugin aodh https://git.openstack.org/openstack/aodh
 
 ```
@@ -175,13 +175,13 @@ This happen because of several runs of ./stack.sh and didn't clean the environme
 
 ### Similar issues on stackoverflow
 
-1. https://stackoverflow.com/questions/56353943/how-to-use-gnocchi-api-on-openstack-rocky
+1. https://stackoverflow.com/questions/56353943/how-to-use--api-on-openstack-rocky
 2. 
 
 
 ### Useful Links
 
-* https://ask.openstack.org/en/question/110863/gnocchi-keystone-unable-to-validate-token/
+* https://ask.openstack.org/en/question/110863/-keystone-unable-to-validate-token/
 * https://docs.openstack.org/mitaka/install-guide-ubuntu/environment-nosql-database.html#environment-nosql-database
-* https://docs.openstack.org/mitaka/install-guide-ubuntu/ceilometer-install.html
-* https://bugs.launchpad.net/ceilometer/+bug/1753109
+* https://docs.openstack.org/mitaka/install-guide-ubuntu/-install.html
+* https://bugs.launchpad.net//+bug/1753109
