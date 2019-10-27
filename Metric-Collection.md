@@ -86,6 +86,7 @@ openstack endpoint create --region RegionOne metric admin http://131.234.29.220:
 # Verification
 openstack role assignment list --names
 openstack service list
+openstack endpoint list -c Interface -c URL -c 'Service Name' -c 'Service Type'
 ```
 
 ##  commands
@@ -104,8 +105,8 @@ openstack user passwords for  and  `backflip`
 Test if openstack is running
 
 ```
-sudo systemctl status "devstack@*"
-sudo systemctl restart "devstack@n-*"
+sudo systemctl status "@*"
+sudo systemctl restart "@n-*"
 
 ```
 
@@ -176,7 +177,6 @@ This happen because of several runs of ./stack.sh and didn't clean the environme
 ### Similar issues on stackoverflow
 
 1. https://stackoverflow.com/questions/56353943/how-to-use--api-on-openstack-rocky
-2. 
 
 
 ### Useful Links
