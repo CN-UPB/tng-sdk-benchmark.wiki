@@ -79,9 +79,9 @@ openstack user create --domain default --password-prompt
 openstack service create --name  --description "Metric Service" metric
 openstack role add --project service --user  admin
 
-openstack endpoint create --region RegionOne metric public http://131.234.29.231:8041
-openstack endpoint create --region RegionOne metric internal http://131.234.29.231:8041
-openstack endpoint create --region RegionOne metric admin http://131.234.29.231:8041
+openstack endpoint create --region RegionOne metric public http://131.234.29.220:8041
+openstack endpoint create --region RegionOne metric internal http://131.234.29.220:8041
+openstack endpoint create --region RegionOne metric admin http://131.234.29.220:8041
 
 # Verification
 openstack role assignment list --names
