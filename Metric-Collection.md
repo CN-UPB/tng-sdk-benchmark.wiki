@@ -194,7 +194,8 @@ docker service update --force osm_prometheus
 docker service logs osm_prometheus
 
 ```
-lobal:
+```
+global:
   scrape_interval:     15s # Set the scrape interval to every 15 seconds. Default is every 1 minute.
   evaluation_interval: 15s # Evaluate rules every 15 seconds. The default is every 1 minute.
   # scrape_timeout is set to the global default (10s).
@@ -241,4 +242,6 @@ scrape_configs:
   
 ```
 
-```
+### Useful Links
+
+* https://medium.com/@pasquier.simon/monitoring-your-openstack-instances-with-prometheus-a7ff4324db6c
