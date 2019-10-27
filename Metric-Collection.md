@@ -10,9 +10,9 @@ docker exec -ti $(docker ps | grep osm_mon.1. | awk '{print $1}') bash
 watch --difference --beep 'docker ps | grep osm_mon.1.'
 ```
 
-Is ceilometer compatible with out devstack installation?
+Is ceilometer compatible with out  installation?
 
-https://docs.openstack.org/ceilometer/queens/contributor/devstack.html
+https://docs.openstack.org/ceilometer/queens/contributor/.html
 
 The ceilometer services are not enabled by default, so they must be enabled in `local.conf`
 
@@ -22,7 +22,7 @@ Telemetry Alarming service, code-named **adoh**
 
 **panco**
 
-https://docs.openstack.org/panko/latest/install/development.html#configuring-devstack
+https://docs.openstack.org/panko/latest/install/development.html#configuring-
 
 Restart service `service --status-all`
 
@@ -100,14 +100,14 @@ openstack user passwords for ceilometer and gnocchi `backflip`
 Test if openstack is running
 
 ```
-sudo systemctl status "devstack@*"
-sudo systemctl restart "devstack@n-*"
+sudo systemctl status "@*"
+sudo systemctl restart "@n-*"
 
 ```
 
-# Devstack
+# 
 
-* Your devstack will have installed keystone, glance, nova, placement, cinder, neutron, and horizon. Floating IPs will be available, guests have access to the external world.
+* Your  will have installed keystone, glance, nova, placement, cinder, neutron, and horizon. Floating IPs will be available, guests have access to the external world.
 * 
 
 ```
@@ -115,11 +115,11 @@ openstack --version
 openstack versions show
 
 apt-get install mongodb-server mongodb-clients python-pymongo
-sudo journalctl --unit devstack@*
+sudo journalctl --unit @*
 
 ```
 
-> [ERROR] /opt/stack/devstack/lib/glance:335 g-api did not start
+> [ERROR] /opt/stack//lib/glance:335 g-api did not start
 
 ```
 ./unstack.sh
@@ -129,6 +129,40 @@ killall -u stack
 ./stack.sh
 
 openstack service list --os-username=admin
+```
+
+## local.conf
+
+```
+[[local|localrc]]
+ADMIN_PASSWORD=backflipad
+DATABASE_PASSWORD=$ADMIN_PASSWORD
+RABBIT_PASSWORD=$ADMIN_PASSWORD
+SERVICE_PASSWORD=$ADMIN_PASSWORD
+HOST_IP=131.234.29.231
+CEILOMETER_BACKEND=gnocchi
+CLOUDKITTY_COLLECTOR=gnocchi
+
+enable_service c-bak
+enable_service swift
+
+# gnocchi
+enable_plugin gnocchi https://github.com/openstack/gnocchi master
+enable_service gnocchi-api,gnocchi-metricd
+
+# ceilometer
+enable_plugin ceilometer https://git.openstack.org/openstack/ceilometer.git master
+
+# horizon
+enable_service horizon
+
+# cloudkitty
+enable_plugin cloudkitty https://git.openstack.org/openstack/cloudkitty.git master
+enable_service ck-api ck-proc
+
+# Enable the Ceilometer devstack plugin
+enable_plugin aodh https://git.openstack.org/openstack/aodh
+
 ```
 
 ### Useful Links
