@@ -127,6 +127,8 @@ sudo journalctl --unit devstack@*
 # kill all processes from user 'stack'
 killall -u stack
 ./stack.sh
+
+openstack service list --os-username=admin
 ```
 
 ### Useful Links
