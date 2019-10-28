@@ -245,3 +245,15 @@ scrape_configs:
 ### Useful Links
 
 * https://medium.com/@pasquier.simon/monitoring-your-openstack-instances-with-prometheus-a7ff4324db6c
+
+# openstack errors
+
+```
+$ sudo apt-get remove --purge mysql-server mysql-client mysql-common -y
+$ sudo apt-get autoremove -y
+$ sudo apt-get autoclean
+sudo rm -rf /var/lib/mysql/mysql
+
+sudo apt-get install mysql-server
+
+```
