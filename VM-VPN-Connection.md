@@ -3,9 +3,9 @@
 
 To solve the lack of public IPs and to allow the inter-connectivity between the VMs, and to allow Openstack's floating IPs to be reachable from the other VMs, I deployed an OpenVPN server to handle this task. 
 
-Main VPN Server: fgcn-backflip2.cs.upb.de
-Client 1: fgcn-backflip3.cs.upb.de (OSM)
-Client 2: fgcn-backflip9.cs.upb.de (OpenStack) 
+- Main VPN Server: fgcn-backflip2.cs.upb.de
+- Client 1: fgcn-backflip3.cs.upb.de (OSM)
+- Client 2: fgcn-backflip9.cs.upb.de (OpenStack) 
 
 
 ## Installation Process:
