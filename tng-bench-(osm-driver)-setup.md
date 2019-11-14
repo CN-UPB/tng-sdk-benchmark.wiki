@@ -49,4 +49,21 @@ If this generates and output, we can assume that installation went well.
 
 # Executing a sample example
 
+Currently, tng-bench comes with a sample `ped` file which instantiates a minimal network service on openstack using dummy probes.
+
+As of now dummy probes should work fine and we will refine them and update wiki as we make progress.
+
+> Make sure all steps from Installation section are followed and virtual environment is activated
+
+## From command-line
+
+```
+tng-bench --ped examples-osm/peds/ped_example_vnf.yml --generator osm
+```
+
+## Setup vscode to run tng-bench
+
+...
+
+Later ..
 
