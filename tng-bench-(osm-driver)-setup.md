@@ -67,3 +67,21 @@ tng-bench --ped examples-osm/peds/ped_example_vnf.yml --generator osm
 
 Later ..
 
+## During Execution
+
+During execution `tng-bench` will evaluate the number of experiment configuration based on provided `PED` file
+and then try to instantiate those experiments configurations as separated network services one after another
+in a sequential manner.
+
+If tng-bench execution reaches the Experiment execution stage, we should be able to see the new VNF and NS getting created and destroyed from eithr `osm` or `openstack` GUI.
+
+Post execution, all logs and monitoring data collected by `prometheus` should be captured in `results` directory
+
+# Side notes
+
+* Using `ubuntu` images for VNFs prologes the experiment execution time
+* 
+
+# ToDo
+
+* Post process monitoring data
