@@ -77,11 +77,18 @@ If tng-bench execution reaches the Experiment execution stage, we should be able
 
 Post execution, all logs and monitoring data collected by `prometheus` should be captured in `results` directory
 
-# Side notes
+---
+
+### Happy Benchmarking :)
+
+---
+
+
+## Side notes
 
 * Using `ubuntu` images for VNFs prologes the experiment execution time
 * 
 
-# ToDo
+## ToDo
 
 * Post process monitoring data
