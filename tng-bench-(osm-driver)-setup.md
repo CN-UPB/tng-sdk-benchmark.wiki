@@ -37,7 +37,9 @@ source venv/bin/activate
 4. Build tng-bench from source
 
 ```
-python setup.py install
+# Use either one of the following commands, either with develop or install
+python setup.py develop
+# python setup.py install
 ```
 
 If all dependencies are installed without fatal errors, we should be good for the next step
