@@ -1,5 +1,25 @@
 This wiki page describes how to install tng-bench and run an demo examples with osm pdriver
 
+# Preparing the server for osm tng-bench
+
+Some preperations might be required to make the server environment ready to work with new tng-bench
+
+## Setup VPN Network
+
+All the 3 should be inside a local network
+
+1. tng-bench
+2. osm
+3. openstack
+
+[More details on how to set up VPN here](VM VPN Connection)
+
+## Make sure OSM-VIM driver pointing to correct openstack
+
+Goto OSM-GUI and from `VIM Accounts` sections make sure that it is pointing to correct openstack
+
+---
+
 # Installation
 
 ## Pre requisite
