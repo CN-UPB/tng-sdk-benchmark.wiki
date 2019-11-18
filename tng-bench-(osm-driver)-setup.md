@@ -12,7 +12,7 @@ All the 3 should be inside a local network
 2. osm
 3. openstack
 
-[More details on how to set up VPN here](VM VPN Connection)
+[More details on how to set up VPN here](VM-VPN-Connection)
 
 ## Make sure OSM-VIM driver pointing to correct openstack
 
