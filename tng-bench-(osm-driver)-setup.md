@@ -2,7 +2,7 @@ This wiki page describes how to install tng-bench and run an demo examples with 
 
 # Installation
 
-## Pre requisits
+## Pre requisite
 
 Installation of `tng-bench` requires python 3.x installed on system, else further instructions to get python working could be found [at their official website.](https://www.python.org/downloads/)
 
@@ -17,6 +17,9 @@ Also, target machine should have `git` installed to pull latest tng-bench source
 ```
 git clone https://github.com/CN-UPB/tng-sdk-benchmark.git
 cd tng-sdk-benchmark
+
+# Switch to dev branch
+git checkout dev
 ```
 
 2. Create a python virtual environment to separate tng-bench python interpreter from system python
