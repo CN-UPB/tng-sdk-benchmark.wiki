@@ -22,3 +22,32 @@ root@fgcn-backflip2:/etc/openvpn/ccd# cat backflip9
 iroute 172.16.0.0 255.240.0.0
 root@fgcn-backflip2:/etc/openvpn/ccd#
 ``` 
+
+Also need to update the server.conf file in the following section 
+
+```
+# Push routes to the client to allow it
+# to reach other private subnets behind
+# the server.  Remember that these
+# private subnets will also need
+# to know to route the OpenVPN client
+# address pool (10.8.0.0/255.255.255.0)
+# back to the OpenVPN server.
+push "route 172.16.0.0 255.240.0.0"
+;push "route 10.8.0.0 255.255.255.0"
+
+
+# To assign specific IP addresses to specific
+# clients or if a connecting client has a private
+# subnet behind it that should also have VPN access,
+# use the subdirectory "ccd" for client-specific
+# configuration files (see man page for more info).
+
+# EXAMPLE: Suppose the client
+# having the certificate common name "Thelonious"
+# also has a small subnet behind his connecting
+# machine, such as 192.168.40.128/255.255.255.248.
+# First, uncomment out these lines:
+client-config-dir ccd
+route 172.16.0.0 255.240.0.0
+```
