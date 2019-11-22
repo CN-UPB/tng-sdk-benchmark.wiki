@@ -14,3 +14,11 @@ I followed a tutorial online (https://blog.boyeau.com/cheat-sheet-establishing-a
 
 Next step was to allow the connection of the floating IPs, which are considered to be a LAN behind the OpenStack VM, to be accessible through the VPN connection. 
 Therefore, I used the concepts shown here (https://community.openvpn.net/openvpn/wiki/RoutedLans) to apply the concept of OpenVPN routed LANs to the VPN connection by making the Openstack VM connect to the VPN server through a dedicated certificate to be identifiable by the server. This, combined with a 'ccd' configuration on the server will push a route to the LAN behind the Openstack VM to the other nodes. Combining this with ip_forwarding in linux will allow the floating IPs to be reached by all VMs connected to the VPN. 
+
+## Routed LAN example 
+
+```
+root@fgcn-backflip2:/etc/openvpn/ccd# cat backflip9
+iroute 172.16.0.0 255.240.0.0
+root@fgcn-backflip2:/etc/openvpn/ccd#
+``` 
