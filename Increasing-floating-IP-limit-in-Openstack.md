@@ -78,3 +78,21 @@ stack@fgcn-backflip9:~/devstack$ openstack quota list --compute
 +----------------------------------+-------+-----------+----------------+-----------------------------+--------------------------+-----------+-----------+----------------+-------+---------------+----------------------+
 stack@fgcn-backflip9:~/devstack$
 ```
+
+
+Final test was done with deploying a test instance on openstack and trying to ping from backflip2 with VPN connection (see https://github.com/CN-UPB/tng-sdk-benchmark/wiki/VM-VPN-Connection)
+
+```
+haydar@fgcn-backflip2:~$ ping -c 5 172.16.1.22
+PING 172.16.1.22 (172.16.1.22) 56(84) bytes of data.
+64 bytes from 172.16.1.22: icmp_seq=1 ttl=62 time=1.75 ms
+64 bytes from 172.16.1.22: icmp_seq=2 ttl=62 time=1.63 ms
+64 bytes from 172.16.1.22: icmp_seq=3 ttl=62 time=1.55 ms
+64 bytes from 172.16.1.22: icmp_seq=4 ttl=62 time=1.21 ms
+64 bytes from 172.16.1.22: icmp_seq=5 ttl=62 time=1.07 ms
+
+--- 172.16.1.22 ping statistics ---
+5 packets transmitted, 5 received, 0% packet loss, time 4006ms
+rtt min/avg/max/mdev = 1.071/1.445/1.757/0.262 ms
+haydar@fgcn-backflip2:~$
+```
