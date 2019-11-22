@@ -33,7 +33,7 @@ Also need to update the server.conf file in the following section
 # to know to route the OpenVPN client
 # address pool (10.8.0.0/255.255.255.0)
 # back to the OpenVPN server.
-push "route 172.16.0.0 255.240.0.0"
+push "route 172.16.0.0 255.255.0.0"
 ;push "route 10.8.0.0 255.255.255.0"
 
 
@@ -49,5 +49,5 @@ push "route 172.16.0.0 255.240.0.0"
 # machine, such as 192.168.40.128/255.255.255.248.
 # First, uncomment out these lines:
 client-config-dir ccd
-route 172.16.0.0 255.240.0.0
+route 172.16.0.0 255.255.0.0
 ```
