@@ -8,7 +8,7 @@ stack@fgcn-backflip9:~/devstack$ ./unstack.sh
 ```
 stack@fgcn-backflip9:~/devstack$ ./clean.sh
 ```
-3- Change the floating IP allocation pool in `local.conf` file to a /12 private address space
+3- Change the floating IP allocation pool in `local.conf` file to a /16 private address space
 
 ```
 stack@fgcn-backflip9:~/devstack$ cat local.conf
