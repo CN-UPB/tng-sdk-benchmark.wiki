@@ -2,9 +2,11 @@
 
 Creating a custom image using `virt-customized`: 
 Install libguestfs-tools to use virt-customized: 
-``` sudo apt update
+```
+sudo apt update
 sudo apt-get -y install libguestfs-tools
-export LIBGUESTFS_BACKEND=direct```
+export LIBGUESTFS_BACKEND=direct
+```
 
 Download base cloud image (Ubuntu 16.04 Xenial or any other as required):
 `wget http://cloud-images.ubuntu.com/xenial/current/xenial-server-cloudimg-amd64-disk1.img` 
