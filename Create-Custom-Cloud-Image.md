@@ -27,9 +27,10 @@ virt-customize -a xenial-server-cloudimg-amd64-disk1.img --upload pyscript.py:/p
 ```
 
 # Create tng-bench-mp for openstack:
-Install packages and wget required repos:
+Taken from [mpeuster/tng-bench-mp](https://git.cs.upb.de/peuster/tng-bench-experiments/tree/master/vnfs/tng-bench-mp).  
+Install packages and wget required repos:  
 ```sh
-#Files taken from docker file [mpeuster/tng-bench-mp](https://git.cs.upb.de/peuster/tng-bench-experiments/tree/master/vnfs/tng-bench-mp)
+experiments/tree/master/vnfs/tng-bench-mp)
 sudo virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
 	--run-command 'apt-get update' \
     --install software-properties-common,aptitude,git,wget,build-essential,python-dev,python-pip,net-tools,iproute,inetutils-ping,curl,iperf3,iperf,tcpreplay,bmon,nmap,python,python-yaml,siege,httperf,gettext,apache2-utils,hping3,polygraph,libfuse-dev,stress \
