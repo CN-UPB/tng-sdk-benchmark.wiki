@@ -9,14 +9,14 @@ Some preperations might be required to make the server environment ready to work
 All the 3 should be inside a local network
 
 1. tng-bench
-2. osm
-3. openstack
+2. OSM
+3. OpenStack
 
 [More details on how to set up VPN here](VM-VPN-Connection)
 
-## 2. Make sure OSM-VIM driver pointing to correct openstack
+## 2. Make sure OSM-VIM driver pointing to correct OpenStack
 
-Goto OSM-GUI and from `VIM Accounts` sections make sure that it is pointing to correct openstack instance.
+Goto OSM-GUI and from `VIM Accounts` sections make sure that it is pointing to correct OpenStack instance.
 
 Make sure "Use floating ip" is set to "True" in "Config Paramters" while creating a new VIM Account  
 ## 3. Install some system packages
@@ -81,7 +81,7 @@ If this generates and output, we can assume that installation went well.
 
 # Executing a sample example
 
-Currently, tng-bench comes with a sample `ped` file which instantiates a minimal network service on openstack using dummy probes.
+Currently, tng-bench comes with a sample `ped` file which instantiates a minimal network service on OpenStack using dummy probes.
 
 As of now dummy probes should work fine and we will refine them and update wiki as we make progress.
 
@@ -105,7 +105,7 @@ During execution `tng-bench` will evaluate the number of experiment configuratio
 and then try to instantiate those experiments configurations as separated network services one after another
 in a sequential manner.
 
-If tng-bench execution reaches the Experiment execution stage, we should be able to see the new VNF and NS getting created and destroyed from eithr `osm` or `openstack` GUI.
+If tng-bench execution reaches the Experiment execution stage, we should be able to see the new VNF and NS getting created and destroyed from either `OSM` or `OpenStack` GUI.
 
 Post execution, all logs and monitoring data collected by `prometheus` should be captured in `results` directory
 
