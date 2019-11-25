@@ -46,16 +46,16 @@ sudo virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
 Uplaoding python and bash scripts:
 ```
 #Assuming the files are available in current directory
-virt-customize -a xenial-server-cloudimg-amd64-disk1-5gb.img \
---upload start.sh:/start.sh \
---upload stop.sh:/stop.sh \
---run-command 'chmod +x start.sh; chmod +x stop.sh'
---upload process_iperf3_results.py:/process_iperf3_results.py \
---upload process_ab_results.py:/process_ab_results.py \
---upload process_boom_results.py:/process_boom_results.py \
---upload process_httping_results.py:/process_httping_results.py \
---upload process_malaria_results.py:/process_malaria_results.py \
---upload log_intf_statistics.py:/log_intf_statistics.py
+virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
+    --upload start.sh:/start.sh \
+    --upload stop.sh:/stop.sh \
+    --run-command 'chmod +x start.sh; chmod +x stop.sh'
+    --upload process_iperf3_results.py:/process_iperf3_results.py \
+    --upload process_ab_results.py:/process_ab_results.py \
+    --upload process_boom_results.py:/process_boom_results.py \
+    --upload process_httping_results.py:/process_httping_results.py \
+    --upload process_malaria_results.py:/process_malaria_results.py \
+    --upload log_intf_statistics.py:/log_intf_statistics.py
 ```
 
 
