@@ -26,4 +26,37 @@ Upload files in cloud image:
 virt-customize -a xenial-server-cloudimg-amd64-disk1.img --upload pyscript.py:/pyscript.py
 ```
 
+# Create tng-bench-mp for openstack:
+Install packages and wget required repos:
+```
+sudo virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
+	--run-command 'apt-get update' \
+    --install software-properties-common,aptitude,git,wget,build-essential,python-dev,python-pip,net-tools,iproute,inetutils-ping,curl,iperf3,iperf,tcpreplay,bmon,nmap,python,python-yaml,siege,httperf,gettext,apache2-utils,hping3,polygraph,libfuse-dev,stress \
+    --run-command 'apt-add-repository -y ppa:mosquitto-dev/mosquitto-ppa' \
+    --run-command 'apt-get update' \
+    --run-command 'apt-get install -y mosquitto-clients' \
+    --run-command 'git clone https://github.com/mpeuster/mqtt-malaria.git' \
+    --run-command 'cd /mqtt-malaria; python2 setup.py install' \
+    --run-command 'git clone https://github.com/flok99/httping.git' \
+    --run-command 'cd /httping; make install' \
+    --mkdir /pcaps \
+    --run-command 'cd /pcaps; wget https://s3.amazonaws.com/tcpreplay-pcap-files/smallFlows.pcap; wget https://s3.amazonaws.com/tcpreplay-pcap-files/bigFlows.pcap; wget --no-check-certificate -O /normal.pcap https://mcfp.felk.cvut.cz/publicDatasets/CTU-Normal-7/2013-12-17_capture1.pcap; wget --no-check-certificate -O /malware.pcap https://mcfp.felk.cvut.cz/publicDatasets/CTU-Malware-Capture-Botnet-3/2013-08-20_capture-win15.pcap' \
+    --mkdir /tngbench_share
+```
+Uplaoding python and bash scripts:
+```
+#Assuming the files are available in current directory
+virt-customize -a xenial-server-cloudimg-amd64-disk1-5gb.img \
+--upload start.sh:/start.sh \
+--upload stop.sh:/stop.sh \
+--run-command 'chmod +x start.sh; chmod +x stop.sh'
+--upload process_iperf3_results.py:/process_iperf3_results.py \
+--upload process_ab_results.py:/process_ab_results.py \
+--upload process_boom_results.py:/process_boom_results.py \
+--upload process_httping_results.py:/process_httping_results.py \
+--upload process_malaria_results.py:/process_malaria_results.py \
+--upload log_intf_statistics.py:/log_intf_statistics.py
+```
+
+
 
