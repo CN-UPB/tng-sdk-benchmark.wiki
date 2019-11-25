@@ -4,7 +4,7 @@ This wiki page describes how to install tng-bench and run an demo examples with 
 
 Some preperations might be required to make the server environment ready to work with new tng-bench
 
-## Setup VPN Network
+## 1. Setup VPN Network
 
 All the 3 should be inside a local network
 
@@ -14,9 +14,15 @@ All the 3 should be inside a local network
 
 [More details on how to set up VPN here](VM-VPN-Connection)
 
-## Make sure OSM-VIM driver pointing to correct openstack
+## 2. Make sure OSM-VIM driver pointing to correct openstack
 
 Goto OSM-GUI and from `VIM Accounts` sections make sure that it is pointing to correct openstack
+
+## 3. Install some system packages
+
+```
+sudo apt-get -y install libcurl4-gnutls-dev libgnutls-dev
+```
 
 ---
 
