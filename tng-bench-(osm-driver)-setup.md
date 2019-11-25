@@ -118,8 +118,8 @@ Post execution, all logs and monitoring data collected by `prometheus` should be
 
 ## Side notes
 
-* Using `ubuntu` images for VNFs prologes the experiment execution time
-* 
+* Using `ubuntu xenial 1604` images for VNFs prologes the experiment execution time
+* Using [customized images](Create-Custom-Cloud-Image) for measurement points 
 
 ## ToDo
 
