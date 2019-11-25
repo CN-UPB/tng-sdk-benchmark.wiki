@@ -2,33 +2,33 @@
 
 Creating a custom image using `virt-customized`:  
 Install libguestfs-tools to use virt-customized:  
-```
+```sh
 sudo apt update
 sudo apt-get -y install libguestfs-tools
 export LIBGUESTFS_BACKEND=direct
 ```
 
 Download base cloud image (Ubuntu 16.04 Xenial or any other as required):  
-```
+```sh
 wget http://cloud-images.ubuntu.com/xenial/current/xenial-server-cloudimg-amd64-disk1.img
 ```
 
 Install packages in cloud image:  
 `virt-customize -a [DOWNLOADED_FILE_NAME] --install [LIST_OF_PACKAGES]`
 
-```
+```sh
 virt-customize -a xenial-server-cloudimg-amd64-disk1.img --install apache2,git,python-dev
 ```
 
 Upload files in cloud image:  
 `virt-customize -a [DOWNLOADED_FILE_NAME] --upload [LOCAL_FILE_PATH]:[IMAGE_FILE_PATH]`
-```
+```sh
 virt-customize -a xenial-server-cloudimg-amd64-disk1.img --upload pyscript.py:/pyscript.py
 ```
 
 # Create tng-bench-mp for openstack:
 Install packages and wget required repos:
-```
+```sh
 sudo virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
 	--run-command 'apt-get update' \
     --install software-properties-common,aptitude,git,wget,build-essential,python-dev,python-pip,net-tools,iproute,inetutils-ping,curl,iperf3,iperf,tcpreplay,bmon,nmap,python,python-yaml,siege,httperf,gettext,apache2-utils,hping3,polygraph,libfuse-dev,stress \
@@ -44,7 +44,7 @@ sudo virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
     --mkdir /tngbench_share
 ```
 Uplaoding python and bash scripts:
-```
+```sh
 #Assuming the files are available in current directory
 virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
     --upload start.sh:/start.sh \
@@ -59,7 +59,7 @@ virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
 ```
 
 ## If you get an error because of volume shortage in your cloud image:
-```
+```sh
 #Checking how much space is used
 sudo virt-df -a xenial-server-cloudimg-amd64-disk1.img
 #If "Use%" is too high, you need to resize and follow the following steps
