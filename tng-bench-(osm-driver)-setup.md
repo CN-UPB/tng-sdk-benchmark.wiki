@@ -1,5 +1,9 @@
 This wiki page describes how to install tng-bench and run an demo examples with osm pdriver
 
+# Setup Openstack for OSM+TNG-Bench connection:
+Please follow this guide
+https://github.com/CN-UPB/tng-sdk-benchmark/wiki/Setting-up-Openstack-for-OSM-TNG-Bench
+
 # Preparing the server for osm tng-bench
 
 Some preperations might be required to make the server environment ready to work with new tng-bench
