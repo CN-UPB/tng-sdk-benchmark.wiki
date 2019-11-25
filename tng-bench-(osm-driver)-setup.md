@@ -29,6 +29,13 @@ Make sure "Use floating ip" is set to "True" in "Config Paramters" while creatin
 sudo apt-get -y install libcurl4-gnutls-dev libgnutls-dev
 ```
 
+## 4. Preparing OSM server
+
+`juju` and `lxd` need to be installed for OSM
+
+* https://tutorials.ubuntu.com/tutorial/tutorial-setting-up-lxd-1604#0
+* https://jaas.ai/docs/installing
+
 ---
 
 # Installation
