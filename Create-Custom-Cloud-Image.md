@@ -58,5 +58,23 @@ virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
     --upload log_intf_statistics.py:/log_intf_statistics.py
 ```
 
+## If you get an error because of volume shortage in your cloud image:
+```
+#Checking how much space is used
+sudo virt-df -a xenial-server-cloudimg-amd64-disk1.img
 
+#Create an empty image with 5G size
+qemu-img create -f qcow2 new-cloud-image.img 5G
+
+#Get the filesystem of original cloud image which has to be resized
+virt-filesystems --long --parts --blkdevs -h -a xenial-server-cloudimg-amd64-disk1.img
+# Output:
+# Name       Type       MBR  Size  Parent
+# /dev/sda1  partition  83   2.2G  /dev/sda
+# /dev/sda   device     -    2.2G  -
+
+#Copying the partition "/dev/sda1" from original cloud image to new cloud image
+virt-resize --expand /dev/sda1 xenial-server-cloudimg-amd64-disk1.img new-cloud-image.img
+
+```
 
