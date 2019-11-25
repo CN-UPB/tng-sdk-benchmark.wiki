@@ -33,6 +33,7 @@ sudo apt-get -y install libcurl4-gnutls-dev libgnutls-dev
 
 `juju` and `lxd` need to be installed for OSM
 
+* https://github.com/CN-UPB/pg-backflip/tree/master/doc/integration
 * https://tutorials.ubuntu.com/tutorial/tutorial-setting-up-lxd-1604#0
 * https://jaas.ai/docs/installing
 
