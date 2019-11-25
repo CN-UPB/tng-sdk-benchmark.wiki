@@ -23,7 +23,7 @@ virt-customize -a xenial-server-cloudimg-amd64-disk1.img --install apache2,git,p
 Upload files in cloud image:  
 `virt-customize -a [DOWNLOADED_FILE_NAME] --upload [LOCAL_FILE_PATH]:[IMAGE_FILE_PATH]`
 ```
-virt-customize -a xenial-server-cloudimg-amd64-disk1.img --upload pyscript.py:/home/ubuntu/pyscript.py
+virt-customize -a xenial-server-cloudimg-amd64-disk1.img --upload pyscript.py:/pyscript.py
 ```
 
 
