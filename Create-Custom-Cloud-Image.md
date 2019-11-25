@@ -47,7 +47,7 @@ sudo virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
 ```
 Uplaoding python and bash scripts:
 ```sh
-#Assuming the files are available in current directory
+# Assuming the files are available in current directory
 virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
     --upload start.sh:/start.sh \
     --upload stop.sh:/stop.sh \
@@ -62,21 +62,21 @@ virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
 
 ## If you get an error because of volume shortage in your cloud image:
 ```sh
-#Checking how much space is used
+# Checking how much space is used
 sudo virt-df -a xenial-server-cloudimg-amd64-disk1.img
-#If "Use%" is too high, you need to resize and follow the following steps
+# If "Use%" is too high, you need to resize and follow the following steps
 
-#Create an empty image with 5G size
+# Create an empty image with 5G size
 qemu-img create -f qcow2 new-cloud-image.img 5G
 
-#Get the filesystem of original cloud image which has to be resized
+# Get the filesystem of original cloud image which has to be resized
 virt-filesystems --long --parts --blkdevs -h -a xenial-server-cloudimg-amd64-disk1.img
 # Output:
 # Name       Type       MBR  Size  Parent
 # /dev/sda1  partition  83   2.2G  /dev/sda
 # /dev/sda   device     -    2.2G  -
 
-#Copying the partition "/dev/sda1" from original cloud image to new cloud image
+# Copying the partition "/dev/sda1" from original cloud image to new cloud image
 virt-resize --expand /dev/sda1 xenial-server-cloudimg-amd64-disk1.img new-cloud-image.img
 
 ```
