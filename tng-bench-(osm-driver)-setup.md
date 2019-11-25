@@ -78,6 +78,32 @@ tng-bench --help
 ```
 If this generates and output, we can assume that installation went well.
 
+# Configuration
+The `tng-sdk-benchmark` controller now needs to know where it can find our freshly installed execution platform OSM). To achieve this, go to the home folder `cd ~/` and create a [`.tng-bench.conf`](https://github.com/CN-UPB/tng-sdk-benchmark/blob/master/.tng-bench.conf) file with the following content:
+
+```yaml
+#
+# tng-sdk-benchmark configuration file: ~/.tng-bench.conf
+#
+---
+# list of target platform for bench. execution
+targets:
+  - name: default
+    description: "osm on remote host"
+    pdriver: osm  # type of target (vimemu, osm)
+    pdriver_config:  # structure can be pdriver specific
+      osm_host: <HOST_OR_IP_OF_OSM>  # <-- change here
+      osm_port: 9999
+      username: <USERNAME_OF_OSM>  # <-- change here
+      password: <PASSWORD_OF_OSM>  # <-- change here
+      project_id: <OSM_PROJECT_ID>  # <-- change here
+
+      main_vm_username: <USERNAME_OF_MAIN_VM>  # <-- change here
+      main_vm_password: <PASSWORD_OF_MAIN_VM>  # <-- change here
+      probe_username: <USERNAME_OF_PROBE_VM>  # <-- change here
+      probe_password: <PASSWORD_OF_PROBE_VM>  # <-- change here
+```
+
 
 # Executing a sample example
 
