@@ -62,10 +62,10 @@ virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
 ```
 #Checking how much space is used
 sudo virt-df -a xenial-server-cloudimg-amd64-disk1.img
+#If "Use%" is too high, you need to resize and follow the following steps
 
 #Create an empty image with 5G size
 qemu-img create -f qcow2 new-cloud-image.img 5G
-#If "Use%" is too high, you need to resize and follow the following steps
 
 #Get the filesystem of original cloud image which has to be resized
 virt-filesystems --long --parts --blkdevs -h -a xenial-server-cloudimg-amd64-disk1.img
