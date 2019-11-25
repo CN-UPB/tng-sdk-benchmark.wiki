@@ -17,7 +17,7 @@ All the 3 should be inside a local network
 ## 2. Make sure OSM-VIM driver pointing to correct openstack
 
 Goto OSM-GUI and from `VIM Accounts` sections make sure that it is pointing to correct openstack
-
+Make sure "Use floating ip" is set to "True" in "Config Paramters" while creating a new VIM Account  
 ## 3. Install some system packages
 
 ```
