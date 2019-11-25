@@ -41,7 +41,7 @@ Also, target machine should have `git` installed to pull latest tng-bench source
 
 1. Get the tng-bench source on target machine and make it current working directory.
 
-```
+```sh
 git clone https://github.com/CN-UPB/tng-sdk-benchmark.git
 cd tng-sdk-benchmark
 
@@ -51,19 +51,19 @@ git checkout dev
 
 2. Create a python virtual environment to separate tng-bench python interpreter from system python
 
-```
+```sh
 python3 -m venv venv
 ```
 
 3. Activate the virtual environment
 
-```
+```sh
 source venv/bin/activate
 ```
 
 4. Build tng-bench from source
 
-```
+```sh
 # Use either one of the following commands, either with develop or install
 python setup.py develop
 # python setup.py install
@@ -73,7 +73,7 @@ If all dependencies are installed without fatal errors, we should be good for th
 
 5. Test installation
 
-```
+```sh
 tng-bench --help
 ```
 If this generates and output, we can assume that installation went well.
