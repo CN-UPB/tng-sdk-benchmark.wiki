@@ -25,9 +25,8 @@ Goto OSM-GUI and from `VIM Accounts` sections make sure that it is pointing to c
 Make sure "Use floating ip" is set to "True" in "Config Paramters" while creating a new VIM Account  
 ## 3. Install some system packages
 
-```
-sudo apt-get -y install libcurl4-gnutls-dev libgnutls-dev
-```
+- `libcurl4-gnutls-dev python-dev python3-dev`
+- `libgnutls-dev` for Debian systems. ` libgnutls28-dev` for ubuntu systems.
 
 ## 4. Preparing OSM server
 
