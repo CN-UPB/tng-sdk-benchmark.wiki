@@ -81,4 +81,6 @@ virt-resize --expand /dev/sda1 xenial-server-cloudimg-amd64-disk1.img new-cloud-
 
 ```
 ## Note: 
-If you get an error while deploying the image on OpenStack, try not creating the volume at the time of instantiation.
+If you get an error while deploying the image on OpenStack, try not creating the volume at the time of instantiation. 
+
+Launch Instance > Source > Create New Volume > Select "No"
