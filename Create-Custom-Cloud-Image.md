@@ -59,7 +59,10 @@ virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
     --upload process_malaria_results.py:/process_malaria_results.py \
     --upload log_intf_statistics.py:/log_intf_statistics.py
 ```
-
+Uploading image to OpenStack:  
+```sh
+openstack image create --disk-format qcow2 --container-format bare --public --file ./xenial-server-cloudimg-amd64-disk1.img tng-bench-mp
+```
 ## If you get an error because of volume shortage in your cloud image:
 ```sh
 # Checking how much space is used
