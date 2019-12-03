@@ -72,7 +72,7 @@ write_files:
     path: /script.sh
 
 runcmd:
--   [ "chmod", "u+x", "/home/ubuntu/script.sh"]
+-   [ "chmod", "u+x", "/script.sh"]
 -   [ "/script.sh" ]
 ```
 The `script.sh` script is responsible for network interface activation and is now working from OSM too.
