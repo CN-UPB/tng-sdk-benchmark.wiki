@@ -69,10 +69,10 @@ write_files:
         done
     owner: ubuntu:ubuntu
     permissions: '0644'
-    path: /home/ubuntu/script.sh
+    path: /script.sh
 
 runcmd:
 -   [ "chmod", "u+x", "/home/ubuntu/script.sh"]
--   [ "/home/ubuntu/script.sh" ]
+-   [ "/script.sh" ]
 ```
 The `script.sh` script is responsible for network interface activation and is now working from OSM too.
