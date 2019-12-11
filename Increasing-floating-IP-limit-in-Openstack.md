@@ -47,14 +47,15 @@ stack@fgcn-backflip9:~/devstack$ openstack project list
 +----------------------------------+--------------------+
 ```
 
-7- Change the quota of the admin project to `-1` to remove the limit of floating IPs.
+7- Change the quota of the admin project to `-1` to remove the limit of floating IPs and ports.
 ```
 stack@fgcn-backflip9:~/devstack$ openstack quota set admin --floating-ips -1
+stack@fgcn-backflip9:~/devstack$ openstack quota set admin --port -1
 stack@fgcn-backflip9:~/devstack$ openstack quota list --network
 +----------------------------------+--------------+----------+-------+---------------+---------+-----------------+----------------------+---------+--------------+
 | Project ID                       | Floating IPs | Networks | Ports | RBAC Policies | Routers | Security Groups | Security Group Rules | Subnets | Subnet Pools |       
 +----------------------------------+--------------+----------+-------+---------------+---------+-----------------+----------------------+---------+--------------+       
-| 87399416e1b64f418011a46e18eab8a8 |           -1 |      100 |   500 |            10 |      10 |              10 |                  100 |     100 |           -1 |       
+| 87399416e1b64f418011a46e18eab8a8 |           -1 |      100 |    -1 |            10 |      10 |              10 |                  100 |     100 |           -1 |       
 +----------------------------------+--------------+----------+-------+---------------+---------+-----------------+----------------------+---------+--------------+       
 stack@fgcn-backflip9:~/devstack$
 ```
