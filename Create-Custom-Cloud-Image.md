@@ -26,7 +26,7 @@ Upload files in cloud image:
 virt-customize -a xenial-server-cloudimg-amd64-disk1.img --upload pyscript.py:/pyscript.py
 ```
 
-Edit cloud.cfg file inside the cloud image: (MANDATORY)
+Edit `cloud.cfg` file inside the cloud image: (MANDATORY)
 ```
 sudo virt-edit xenial-server-cloudimg-amd64-disk1.img /etc/cloud/cloud.cfg
 # Add the following at the top of the file: 
@@ -66,7 +66,7 @@ virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
     --upload log_intf_statistics.py:/log_intf_statistics.py
 ```
 
-Editing cloud.cfg file inside the cloud image: (MANDATORY)
+Editing `cloud.cfg` file inside the cloud image: (MANDATORY)
 ```
 sudo virt-edit xenial-server-cloudimg-amd64-disk1.img /etc/cloud/cloud.cfg
 # Add the following at the top of the file: 
@@ -98,6 +98,8 @@ virt-resize --expand /dev/sda1 xenial-server-cloudimg-amd64-disk1.img new-cloud-
 
 ```
 ## Note: 
-If you get an error while deploying the image on OpenStack, try not creating the volume at the time of instantiation. 
+- MANDATORY:
+  - You have to edit the `cloud.cfg` file always to get the images work properly and obtain their hostnames 
+- If you get an error while deploying the image on OpenStack, try not creating the volume at the time of instantiation. 
 
 Launch Instance > Source > Create New Volume > Select "No"
