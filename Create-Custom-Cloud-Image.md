@@ -26,6 +26,12 @@ Upload files in cloud image:
 virt-customize -a xenial-server-cloudimg-amd64-disk1.img --upload pyscript.py:/pyscript.py
 ```
 
+Edit cloud.cfg file inside the cloud image: (MANDATORY)
+```
+sudo virt-edit xenial-server-cloudimg-amd64-disk1.img /etc/cloud/cloud.cfg
+# Add the following at the top of the file: 
+# manage_etc_hosts: true
+```
 # Create tng-bench-mp for openstack:
 Taken from [mpeuster/tng-bench-mp](https://git.cs.upb.de/peuster/tng-bench-experiments/tree/master/vnfs/tng-bench-mp).  
 Install packages and wget required repos:  
@@ -59,6 +65,14 @@ virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
     --upload process_malaria_results.py:/process_malaria_results.py \
     --upload log_intf_statistics.py:/log_intf_statistics.py
 ```
+
+Editing cloud.cfg file inside the cloud image: (MANDATORY)
+```
+sudo virt-edit xenial-server-cloudimg-amd64-disk1.img /etc/cloud/cloud.cfg
+# Add the following at the top of the file: 
+# manage_etc_hosts: true
+```
+
 Uploading image to OpenStack:  
 ```sh
 openstack image create --disk-format qcow2 --container-format bare --public --file ./xenial-server-cloudimg-amd64-disk1.img tng-bench-mp
