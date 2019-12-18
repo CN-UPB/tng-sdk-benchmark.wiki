@@ -1,6 +1,6 @@
 # Bhuvan
 
-# Creating a custom image using `virt-customized`:  
+# Creating a custom image using "virt-customized":  
 Install libguestfs-tools to use virt-customized:  
 ```sh
 sudo apt update
