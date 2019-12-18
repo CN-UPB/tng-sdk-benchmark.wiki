@@ -14,23 +14,21 @@ wget http://cloud-images.ubuntu.com/xenial/current/xenial-server-cloudimg-amd64-
 ```
 
 Install packages in cloud image:  
-`virt-customize -a [DOWNLOADED_FILE_NAME] --install [LIST_OF_PACKAGES]`
-
 ```sh
+# virt-customize -a [DOWNLOADED_FILE_NAME] --install [LIST_OF_PACKAGES]
 virt-customize -a xenial-server-cloudimg-amd64-disk1.img --install apache2,git,python-dev
 ```
 
 Upload files in cloud image:  
-`virt-customize -a [DOWNLOADED_FILE_NAME] --upload [LOCAL_FILE_PATH]:[IMAGE_FILE_PATH]`
 ```sh
+# virt-customize -a [DOWNLOADED_FILE_NAME] --upload [LOCAL_FILE_PATH]:[IMAGE_FILE_PATH]
 virt-customize -a xenial-server-cloudimg-amd64-disk1.img --upload pyscript.py:/pyscript.py
 ```
 
 Edit `cloud.cfg` file inside the cloud image: (MANDATORY)
-```
-sudo virt-edit xenial-server-cloudimg-amd64-disk1.img /etc/cloud/cloud.cfg
-# Add the following at the top of the file: 
-# manage_etc_hosts: true
+```sh
+# virt-customize -a [DOWNLOADED_FILE_NAME]  --run-command 'echo "manage_etc_hosts: true" >> /etc/cloud/cloud.cfg'
+virt-customize -a xenial-server-cloudimg-amd64-disk1.img --run-command 'echo "manage_etc_hosts: true" >> /etc/cloud/cloud.cfg'
 ```
 # Create tng-bench-mp for openstack:
 Taken from [mpeuster/tng-bench-mp](https://git.cs.upb.de/peuster/tng-bench-experiments/tree/master/vnfs/tng-bench-mp).  
@@ -67,17 +65,16 @@ virt-customize -a xenial-server-cloudimg-amd64-disk1.img \
 ```
 
 Editing `cloud.cfg` file inside the cloud image: (MANDATORY)
-```
-sudo virt-edit xenial-server-cloudimg-amd64-disk1.img /etc/cloud/cloud.cfg
-# Add the following at the top of the file: 
-# manage_etc_hosts: true
+```sh
+virt-customize -a xenial-server-cloudimg-amd64-disk1.img --run-command 'echo "manage_etc_hosts: true" >> /etc/cloud/cloud.cfg'
 ```
 
 Uploading image to OpenStack:  
 ```sh
 openstack image create --disk-format qcow2 --container-format bare --public --file ./xenial-server-cloudimg-amd64-disk1.img tng-bench-mp
 ```
-## If you get an error because of volume shortage in your cloud image:
+## Increasing Volume
+#### If you get an error because of volume shortage in your cloud image:
 ```sh
 # Checking how much space is used
 sudo virt-df -a xenial-server-cloudimg-amd64-disk1.img
@@ -100,6 +97,5 @@ virt-resize --expand /dev/sda1 xenial-server-cloudimg-amd64-disk1.img new-cloud-
 ## Note: 
 - MANDATORY:
   - You have to edit the `cloud.cfg` file always to get the images work properly and obtain their hostnames 
-- If you get an error while deploying the image on OpenStack, try not creating the volume at the time of instantiation. 
-
+- If you get an error while deploying the image on OpenStack, try not creating the volume at the time of instantiation.  
 Launch Instance > Source > Create New Volume > Select "No"
