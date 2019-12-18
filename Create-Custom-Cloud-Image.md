@@ -1,6 +1,6 @@
 # Bhuvan
 
-Creating a custom image using `virt-customized`:  
+# Creating a custom image using `virt-customized`:  
 Install libguestfs-tools to use virt-customized:  
 ```sh
 sudo apt update
@@ -73,6 +73,18 @@ Uploading image to OpenStack:
 ```sh
 openstack image create --disk-format qcow2 --container-format bare --public --file ./xenial-server-cloudimg-amd64-disk1.img tng-bench-mp
 ```
+## Getting Detailed View on the Filesystem of a Cloud Image
+```sh
+guestfish --rw -a xenial-server-cloudimg-amd64-disk1.img
+run
+list-filesystems
+# Output:
+# /dev/sda1: ext4
+mount /dev/sda1 /
+ls /
+# Now you can use basic linux commands to edit and look up files
+```
+
 ## Increasing Volume
 #### If you get an error because of volume shortage in your cloud image:
 ```sh
