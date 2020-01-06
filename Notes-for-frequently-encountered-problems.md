@@ -12,6 +12,7 @@ Ways to have additional interfaces working:
 - cloud-init script to get list of available ports (or if you know what would be the names of interfaces) and run dhclient INTERFACE: will make it temporarily up. Workaround: use bootcmd instead of runcmd in cloud-init file.
 - cloud-init script to get list of available ports (or if you know what would be the names of interfaces) and add that interface in /etc/network/interfaces.d/50-cloud-init.cfg in image (preload) or in deployed VM (afterload).  [USED IN OUR IMPLEMENTATION WITH AUTOMATION - https://github.com/CN-UPB/tng-sdk-benchmark/issues/9#issuecomment-539397032]  
 --Bhuvan
+
 You might get some of these errors when importing the new tng bench code.
 1.	If you find anything like “fatal-error”, below commands would help.
 •	sudo apt install python-pip libcurl4-gnutls-dev libgnutls-dev
